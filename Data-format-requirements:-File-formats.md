@@ -12,7 +12,8 @@ Full matrices of displacement measurements may be imported into Chorus from file
 1. .npy file containing a 3D numpy array in numpy[d,g,t] format (recommended).
 2. .npy file containing a 2D numpy array in numpy[dn+g,t] format.
 3. .txt file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with default numpy.loadtxt(), an ndarray in numpy[dn+g,t] format is returned.
-4. .mat file
+4. .mat file 3D
+5. .mat file 2D
 
 <p align="center" width="100%">
 <img src="https://github.com/user-attachments/assets/3d76055e-a7ff-4293-bf97-9a6feb326b37" width="691" height="925" />
