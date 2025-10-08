@@ -2,15 +2,17 @@
 
 Chorus can import a full matrix of displacement data from five different displacement data file formats:
 
-1. **.npy 3D:** `.npy` file containing a 3D NumPy `ndarray` in NumPy[d,g,t] format. $\color{lime}{\textsf{(Recommended)}}$
-2. **.npy 2D:** `.npy` file containing a 2D NumPy `ndarray` in NumPy[dn+g,t] format.
-3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [numpy.loadtxt()](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, an 2D ndarray in NumPy[dn+g,t] format is returned.
-4. **.mat 3D:** `.mat` file containing a single 3D MATLAB array in MATLAB(t,g+t,d+1) format.
-5. **.mat 2D:** `.mat` file containing a single 2D MATLAB array in MATLAB(t,dn+g+1) format.
+($d$= detection index ($0$ to $n-1$), $g$=generation index ($0$ to $n-1$), $t$=time index ($0$ to $m-1$), $n$=number of elements in array, $m$=number of temporal samples per A-scan)
+
+1. **.npy 3D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 3D NumPy `ndarray` in NumPy[d, g, t] format. $\color{lime}{\textsf{(Recommended)}}$
+2. **.npy 2D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 2D NumPy `ndarray` in NumPy[dn+g, t] format.
+3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [numpy.loadtxt()](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, an 2D ndarray in NumPy[dn+g, t] format is returned.
+4. **.mat 3D:** `.mat` file containing a single 3D MATLAB array in MATLAB(t, g+t, d+1) format.
+5. **.mat 2D:** `.mat` file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
 
 After the user supplies a path to their chosen file, the format is automatically detected out of the list of five formats above based on the file extension (`.npy`, `.txt` or `.mat`) and, for `.npy` and `.mat` files, the number of dimensions of the array stored inside (3D or 2D).
 
-To import a new full matrix, select *File* > *Open full matrix...*.
+To import a new full matrix, select **File** > **Open full matrix...**.
 
 In the dialog that opens, enter the path to your displacement data file, and the other required information.  
 
@@ -22,14 +24,16 @@ Many of these peices of information (such as the time basis of the A-scans, the 
 
 As illustrated in the [Array Requirements page](https://github.com/MatthewRiding/Chorus/wiki/Data-format-requirements:-Array-requirements) of this wiki, the displacements measured during full matrix capture using a 1D, periodic array can be organised into a 3D data array (the full matrix), where values of displacement are stored in a 3D data volume with dimensions of generation index $g$, detection index $d$, and time index $t$.
 
-* Both $g$ and $d$ range in value from $0$ $(n-1)$ (following a [zero-indexed](https://numpy.org/doc/stable/user/absolute_beginners.html#array-fundamentals) system) where $n$ is the number of elements in the 1D periodic array. 
+Following a Python-ready [zero-indexed](https://numpy.org/doc/stable/user/absolute_beginners.html#array-fundamentals) system:
+
+* Both $g$ and $d$ range in value from $0$ to $(n-1)$ where $n$ is the number of elements in the 1D periodic array. 
 
 * $t$ varies from $0$ to $(m-1)$ where $m$ is the number of displacement samples acquired per A-scan.
 
 The number of individual displacement measurements forming a full matrix is therefore equal to $n^2m$.  For a 64-element array, capturing 1000 displacement measurements per A-scan, the full matrix would contain 4,096,000 values of displacement!
 
 Full matrices of displacement measurements may be imported into Chorus from files following one of five different formats.  The purpose of this wiki article is to describe these five compatible file formats.  The five formats are:
-1. **.npy 3D:** `.npy` file containing a 3D NumPy `ndarray` in NumPy[d,g,t] format (recommended).
+1. **.npy 3D:** `.npy` file containing a 3D NumPy `ndarray` in NumPy[d,g,t] format. $\color{lime}{\textsf{(Recommended)}}$
 2. **.npy 2D:** `.npy` file containing a 2D NumPy `ndarray` in NumPy[dn+g,t] format.
 3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [numpy.loadtxt()](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, an 2D ndarray in NumPy[dn+g,t] format is returned.
 4. **.mat 3D:** `.mat` file containing a single 3D MATLAB array in MATLAB(t,g+t,d+1) format.
@@ -57,4 +61,4 @@ The smallest logical sub-group of displacement values within the full matrix is 
 
 ## .npy displacement data formats:
 
-The 
+The `.npy` file format is a simple format for saving NumPy arrays.  Documentation for this file format can be found [here](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format).
