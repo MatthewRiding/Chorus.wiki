@@ -1,5 +1,7 @@
 # Welcome to the Chorus wiki!
 
+This wiki contains documentation that users can reference in order to learn how to use Chorus.
+
 # Topics:
 
 ## Tutorial videos
