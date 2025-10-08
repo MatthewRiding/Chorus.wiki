@@ -4,17 +4,18 @@ Chorus can import a full matrix of displacement data from five different displac
 
 ($d$= detection index ($0$ to $n-1$), $g$=generation index ($0$ to $n-1$), $t$=time index ($0$ to $m-1$), $n$=number of elements in array, $m$=number of temporal samples per A-scan)
 
-1. **.npy 3D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 3D NumPy `ndarray` in NumPy[d, g, t] format. $\color{lime}{\textsf{(Recommended)}}$
-2. **.npy 2D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 2D NumPy `ndarray` in NumPy[dn+g, t] format.
-3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [numpy.loadtxt()](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, an 2D ndarray in NumPy[dn+g, t] format is returned.
-4. **.mat 3D:** `.mat` file containing a single 3D MATLAB array in MATLAB(t, g+t, d+1) format.
-5. **.mat 2D:** `.mat` file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
+1. **.npy 3D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 3D NumPy [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[d, g, t] format. $\color{lime}{\textsf{(Recommended)}}$
+2. **.npy 2D:** [`.npy`](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format) file containing a 2D NumPy [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format.
+3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, a 2D [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format is returned.
+4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t, g+t, d+1) format.
+5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
 
 After the user supplies a path to their chosen file, the format is automatically detected out of the list of five formats above based on the file extension (`.npy`, `.txt` or `.mat`) and, for `.npy` and `.mat` files, the number of dimensions of the array stored inside (3D or 2D).
 
 To import a new full matrix, select **File** > **Open full matrix...**.
 
-In the dialog that opens, enter the path to your displacement data file, and the other required information.  
+In the dialog that opens, enter the path to your displacement data file, and the other required information.
+
 
 ## Introduction
 
