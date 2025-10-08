@@ -55,7 +55,7 @@ The following figure summarises these five compatible displacement data file for
 <img src="https://github.com/user-attachments/assets/3d76055e-a7ff-4293-bf97-9a6feb326b37" width="691" height="925" />
 </p>
 
-## The Chorus internal format for the full matrix of displacement values
+## Internal format
 
 The format used inside the Python code of Chorus to store the full matrix of displacement values (U) is illustrated in the figure above.  The displacement values are stored in a 3D NumPy `ndarray`, which may be indexed by NumPy[d,g,t].
 
@@ -69,7 +69,7 @@ The author considered this format to be the most logical and performant arrangem
 
 The smallest logical sub-group of displacement values within the full matrix is a single A-scan.  This is the series of displacement measurements recorded over time for a fixed combination of generation and detection element.  Chorus performs a variety of processing operations on individual A-scans (such as de-trending, frequency-domain filtering & 1D interpolation).  These can be performed most rapidly if the displacement values for a single A-scan are stored [contiguously](https://numpy.org/doc/stable/glossary.html#term-contiguous) in memory.  Since NumPy stores array data in [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) (C-contiguous) order by default, it is performant to store A-scans as the rows of a NumPy `ndarray`.  With A-scans stored as rows in an `ndarray`, they can be accessed without striding.  Many functions that operate on ndarrays (in NumPy and other Python libraries) operate along the last axis (rows) by default for this reason.
 
-## .npy displacement data formats:
+## .npy formats:
 
 The `.npy` file format is a simple format for saving a single NumPy `ndarray`.  Documentation for this file format can be found [here](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format).
 
@@ -83,6 +83,25 @@ Chorus can import a full matrix of displacement data from `.npy` files containin
 
 Internally, Chorus uses the [`numpy.load`](https://numpy.org/doc/stable/reference/generated/numpy.load.html) function to import data from `.npy` files.  See the function [`load_full_matrix_from_npy_file`](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfromnpyfile.py) in the Chorus codebase.
 
-## .txt displacement data format:
+## .txt format:
+
+Chorus can import a full matrix of displacement data from a `.txt` file with the following format:
+
+* Displacement values are separated by whitespace (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html).
+* Rows are separated by newline characters `'\n'` (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html).
+* Displacement data from one A-scan forms one row, with time index $t$ increasing from left to right.
+* Rows $0$ to $n-1$ contain the set of A-scans for detection index $d=0$, with generation index $g$ increasing by 1 every row.
+* Row $n$ contains the A-scan for $d=1$, $g=0$.
+* Detection index increases by 1 every $n$ rows.
+* The total number of rows is $n^2$.
+
+A `.txt` file of this format can be produced using the [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html) function, passing a 2D `ndarray` in numpy[dn+g,t] format and using default parameters otherwise.
+
+Internally, Chorus uses the [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) with default parameters to load displacement measurements from `.txt` files with the above format.  See the function [load_full_matrix_from_txt_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfromtxtfile.py) in the Chorus codebase.
+
+## .mat formats
+
+
+
 
 
