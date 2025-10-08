@@ -73,10 +73,16 @@ The smallest logical sub-group of displacement values within the full matrix is 
 
 The `.npy` file format is a simple format for saving a single NumPy `ndarray`.  Documentation for this file format can be found [here](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format).
 
-`.npy` files can be produced using the [`numpy.save`](https://numpy.org/doc/stable/reference/generated/numpy.save.html) function.
+`.npy` files can be produced using the [`numpy.save`](https://numpy.org/doc/stable/reference/generated/numpy.save.html) function on an `ndarray` created in a Python session.
 
 Chorus can import a full matrix of displacement data from `.npy` files containing an `ndarray` in one of two array formats:
 
 1. **3D:** The `ndarray` is 3-dimensional, and indexable by numpy[d,g,t].  This is identical to the internal representation of the full matrix within Chorus, and is hence the $\color{lime}{\textsf{recommended}}$ file format.
 
-2. **2D:** The `ndarray` is 2-dimensional, and indexable by numpy[dn+g,t].  With A-scans stored as rows in the 2D array, rows $0$ to $n-1$ contain the set of A-scans with detection index $d=0$, and increasing generation index $g$.  The detection index $d$ increments to $d=1$ at row $n$, which contains A-scan $d=1$, $g=0$. 
+2. **2D:** The `ndarray` is 2-dimensional, and indexable by numpy[dn+g,t].  With A-scans stored as rows in the 2D array, rows $0$ to $n-1$ contain the set of A-scans with detection index $d=0$, and increasing generation index $g$.  The detection index $d$ increments to $d=1$ at row $n$, which contains A-scan $d=1$, $g=0$.
+
+Internally, Chorus uses the [`numpy.load`](https://numpy.org/doc/stable/reference/generated/numpy.load.html) function to import data from `.npy` files.  See the function [`load_full_matrix_from_npy_file`](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfromnpyfile.py) in the Chorus codebase.
+
+## .txt displacement data format:
+
+
