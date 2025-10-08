@@ -1,4 +1,4 @@
-## TL;DR summary:
+## TL;DR summary
 
 Chorus can import a full matrix of displacement data from five different displacement data file formats:
 
@@ -69,7 +69,7 @@ The author considered this format to be the most logical and performant arrangem
 
 The smallest logical sub-group of displacement values within the full matrix is a single A-scan.  This is the series of displacement measurements recorded over time for a fixed combination of generation and detection element.  Chorus performs a variety of processing operations on individual A-scans (such as de-trending, frequency-domain filtering & 1D interpolation).  These can be performed most rapidly if the displacement values for a single A-scan are stored [contiguously](https://numpy.org/doc/stable/glossary.html#term-contiguous) in memory.  Since NumPy stores array data in [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order) (C-contiguous) order by default, it is performant to store A-scans as the rows of a NumPy `ndarray`.  With A-scans stored as rows in an `ndarray`, they can be accessed without striding.  Many functions that operate on ndarrays (in NumPy and other Python libraries) operate along the last axis (rows) by default for this reason.
 
-## .npy formats:
+## .npy formats
 
 The `.npy` file format is a simple format for saving a single NumPy `ndarray`.  Documentation for this file format can be found [here](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html#npy-format).
 
@@ -83,7 +83,7 @@ Chorus can import a full matrix of displacement data from `.npy` files containin
 
 Internally, Chorus uses the [`numpy.load`](https://numpy.org/doc/stable/reference/generated/numpy.load.html) function to import data from `.npy` files.  See the function [`load_full_matrix_from_npy_file`](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfromnpyfile.py) in the Chorus codebase.
 
-## .txt format:
+## .txt format
 
 Chorus can import a full matrix of displacement data from a `.txt` file with the following format:
 
@@ -101,7 +101,18 @@ Internally, Chorus uses the [`numpy.loadtxt`](https://numpy.org/doc/stable/refer
 
 ## .mat formats
 
+Chorus can import a full matrix of displacement measurements from a MATLAB [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file with the following characteristics:
 
+* The `.mat` file must contain only one variable (the array of displacement values).
+* The `.mat` file must be of version 7.2 or earlier.
 
+The version requirement is set by the [`scipy.io.loadmat`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html) function which Chorus uses internally to load data from binary HDF-based `.mat` files.  Current versions of MATLAB will save `.mat` files in version 7.3 by default.  This is not compatible with the `scipy.io.loadmat` function, and hence not compatible with Chorus.
 
+`.mat` files of version 7 (which is compatible with `scipy.io.loadmat`) can be saved easily from a MATLAB workspace using the MATLAB function [`save`](https://uk.mathworks.com/help/matlab/ref/save.html), specifying the `'version'` parameter as `'-v7'`.
 
+Chorus further requries that the MATLAB array stored within the `.mat` file obeys one of the following two formats:
+
+* **3D:** The MATLAB array is 3-dimensional, and indexable in MATLAB via MATALB(t, g+1, d+1).
+* **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t, dn+g+1).
+
+See the function [load_full_matrix_from_mat_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfrommatfile.py) in the Chorus codebase.
