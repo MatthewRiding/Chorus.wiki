@@ -14,6 +14,8 @@ Chorus can import a full matrix of displacement data from five different displac
 
 5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
 
+Inside the file, the displacement values should ideally be in units of nanometres (nm).  However, Chorus offers the option to multiply all values in the file by a conversion factor at import in order to convert to nanometres.
+
 After the user supplies a path to their chosen file, the format is automatically detected out of the list of five formats above based on the file extension (`.npy`, `.txt` or `.mat`) and, for `.npy` and `.mat` files, the number of dimensions of the array stored inside (3D or 2D).
 
 To import a new full matrix, select **File** > **Open full matrix...**.
@@ -116,3 +118,7 @@ Chorus further requries that the MATLAB array stored within the `.mat` file obey
 * **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t, dn+g+1).
 
 See the function [load_full_matrix_from_mat_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfrommatfile.py) in the Chorus codebase.
+
+## Units
+
+Internally, Chorus expects displacement values to be expressed in units of nanometres (nm).  Therefore, external files would ideally store displacement values in nm to match.  However, converting between units is typically a trivial operation of multiplying by a scalar conversion factor (e.g. to convert m to nm, multiply by $10^9$).  Chorus offers the option to input a conversion factor into the [DialogImportFMCLP](https://github.com/MatthewRiding/Chorus/blob/master/qtdesigner/dialogs/moddialogfileimportparamsfmclp.py) dialog window, by which all values in the data array will be multiplied during the import.
