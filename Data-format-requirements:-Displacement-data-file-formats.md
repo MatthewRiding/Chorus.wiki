@@ -110,7 +110,7 @@ Chorus can import a full matrix of displacement measurements from a MATLAB [`.ma
 * The `.mat` file must contain only one variable (the array of displacement values).
 * The `.mat` file must be of version 7.2 or earlier.
 
-The version requirement is set by the [`scipy.io.loadmat`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html) function which Chorus uses internally to load data from binary HDF-based `.mat` files.  Current versions of MATLAB will save `.mat` files in version 7.3 by default.  This is not compatible with the `scipy.io.loadmat` function, and hence not compatible with Chorus.
+The variable stored inside the `.mat` file can have any name.  The version requirement is set by the [`scipy.io.loadmat`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.loadmat.html) function which Chorus uses internally to load data from binary HDF-based `.mat` files.  Current versions of MATLAB will save `.mat` files in version 7.3 by default.  This is not compatible with the `scipy.io.loadmat` function, and hence not compatible with Chorus.
 
 `.mat` files of version 7 (which is compatible with `scipy.io.loadmat`) can be saved easily from a MATLAB workspace using the MATLAB function [`save`](https://uk.mathworks.com/help/matlab/ref/save.html), specifying the `'version'` parameter as `'-v7'`.
 
