@@ -10,9 +10,9 @@ Chorus can import a full matrix of displacement data from five different displac
 
 3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, a 2D [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format is returned.
 
-4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t, g+t, d+1) format.
+4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+t, d+1) format.
 
-5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
+5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t+1, dn+g+1) format.
 
 Inside the file, the displacement values should ideally be in units of nanometres (nm).  However, Chorus offers the option to multiply all values in the file by a conversion factor at import in order to convert to nanometres.
 
@@ -47,9 +47,9 @@ Full matrices of displacement measurements may be imported into Chorus from file
 
 3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, a 2D [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format is returned.
 
-4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t, g+t, d+1) format.
+4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+t, d+1) format.
 
-5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t, dn+g+1) format.
+5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t+1, dn+g+1) format.
 
 The following figure summarises these five compatible displacement data file formats, and illustrates that, no matter the external file format, all imported displacement data will be converted to the internal format used within Chorus: a 3D numpy ndarray in numpy[d,g,t] format.
 
@@ -116,8 +116,8 @@ The version requirement is set by the [`scipy.io.loadmat`](https://docs.scipy.or
 
 Chorus further requries that the MATLAB array stored within the `.mat` file obeys one of the following two formats:
 
-* **3D:** The MATLAB array is 3-dimensional, and indexable in MATLAB via MATALB(t, g+1, d+1).
-* **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t, dn+g+1).
+* **3D:** The MATLAB array is 3-dimensional, and indexable in MATLAB via MATALB(t+1, g+1, d+1).
+* **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t+1, dn+g+1).
 
 Chorus automatically detects if the `ndarray` returned by `scipy.io.loadmat` is 3D or 2D, and applies appropriate transpositions and/or reshaping to convert to the internal numpy[d,g,t] format.
 
