@@ -121,6 +121,8 @@ Chorus further requries that the MATLAB array stored within the `.mat` file obey
 
 Remember that MATLAB uses 1-based indexing, which differs from the 0-indexing used in Python and NumPy.
 
+In both the 3D and 2D array formats specified above, the displacement values for one A-scan form a column of the MATLAB array (and are hence contiguous in memory, as MATLAB arrays are [Fortran-contiguous](https://uk.mathworks.com/help/matlab/matlab_external/matlab-data.html#f22019)).
+
 `scipy.io.loadmat` builds a NumPy `ndarray` using the data contained within the .mat file.  Chorus automatically detects if the `ndarray` returned by `scipy.io.loadmat` is 3D or 2D, and applies appropriate transpositions and/or reshaping to convert to the internal numpy[d,g,t] format.
 
 See the function [load_full_matrix_from_mat_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfrommatfile.py) in the Chorus codebase.
