@@ -26,14 +26,22 @@ The sample was made of tungsten, for which the following elastic wave speeds may
 * $c_\mathrm{T}=2870\mathrm{ms^{-1}}$
 * $c_\mathrm{LSAW}=5182\mathrm{ms^{-1}}$
 
+The time basis for each A-scan begins at -1 $\mu$s, and ends at 18.98 $\mu$s.
+
+The displacement measurements recorded inside each of the files are not in units of nanometres, but volts output from a laser interferometer.
+These can be converted from V to nm by multiplying by a scalar conversion factor of 10 nm per volt (this can be performed in Chorus during the import).
+
+The displacement measurements feature a non-zero DC offset, which should be removed by selecting the 'detrend' option in the Chorus import dialog.
+
 ## Creating TFM images from the example dataset
 
 To create TFM images using this dataset, the elastic wave speeds for tungsten given above may be used.
 
 An imaging grid with a width of 30mm in the $x$-axis and a height of 12mm in the $z$-axis captures most of the features of the sample.
 
-Example images produced using Chorus:
+### Example images:
 
+<img width="702" height="282" alt="LL" src="https://github.com/user-attachments/assets/7e2e1475-be17-456f-b440-29a458ef9e80" />
 
-
+<img width="702" height="282" alt="TL" src="https://github.com/user-attachments/assets/cc24f74d-8464-479c-9f36-70d1417c9c91" />
 
