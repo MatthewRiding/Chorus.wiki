@@ -89,8 +89,8 @@ Internally, Chorus uses the [`numpy.load`](https://numpy.org/doc/stable/referenc
 
 Chorus can import a full matrix of displacement data from a `.txt` file with the following format:
 
-* Displacement values are separated by whitespace (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html).
-* Rows are separated by newline characters `'\n'` (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html).
+* Displacement values are separated by whitespace (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html)).
+* Rows are separated by newline characters `'\n'` (default setting of [`numpy.savetxt`](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html)).
 * Displacement data from one A-scan forms one row, with time index $t$ increasing from left to right.
 * Rows $0$ to $n-1$ contain the set of A-scans for detection index $d=0$, with generation index $g$ increasing by 1 every row.
 * Row $n$ contains the A-scan for $d=1$, $g=0$.
