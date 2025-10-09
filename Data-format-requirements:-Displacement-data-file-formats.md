@@ -119,7 +119,9 @@ Chorus further requries that the MATLAB array stored within the `.mat` file obey
 * **3D:** The MATLAB array is 3-dimensional, and indexable in MATLAB via MATALB(t+1, g+1, d+1).
 * **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t+1, dn+g+1).
 
-Chorus automatically detects if the `ndarray` returned by `scipy.io.loadmat` is 3D or 2D, and applies appropriate transpositions and/or reshaping to convert to the internal numpy[d,g,t] format.
+Remember that MATLAB uses 1-based indexing, which differs from the 0-indexing used in Python and NumPy.
+
+`scipy.io.loadmat` builds a NumPy `ndarray` using the data contained within the .mat file.  Chorus automatically detects if the `ndarray` returned by `scipy.io.loadmat` is 3D or 2D, and applies appropriate transpositions and/or reshaping to convert to the internal numpy[d,g,t] format.
 
 See the function [load_full_matrix_from_mat_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfrommatfile.py) in the Chorus codebase.
 
