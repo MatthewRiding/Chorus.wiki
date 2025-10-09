@@ -51,10 +51,10 @@ Full matrices of displacement measurements may be imported into Chorus from file
 
 5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t+1, dn+g+1) format.
 
-The following figure summarises these five compatible displacement data file formats, and illustrates that, no matter the external file format, all imported displacement data will be converted to the internal format used within Chorus: a 3D numpy ndarray in numpy[d,g,t] format.
+The following figure summarises these five compatible displacement data file formats and illustrates that, no matter the external file format, all imported displacement data will be converted to the internal format used within Chorus: a 3D NumPy `ndarray` in NumPy[d,g,t] format.
 
 <p align="center" width="100%">
-<img src="https://github.com/user-attachments/assets/3d76055e-a7ff-4293-bf97-9a6feb326b37" width="691" height="925" />
+<img src="https://github.com/user-attachments/assets/be97ed32-9897-4a86-9bbe-592926ce41d8" width="695" height="928" />
 </p>
 
 ## Internal format
