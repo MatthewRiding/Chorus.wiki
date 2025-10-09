@@ -1,4 +1,4 @@
-One example displacement data file in each of the five compatible formats is available in [this dedicated Dropbox folder](https://www.dropbox.com/scl/fo/bqf9bvajrskhc1wjylktu/AGfuBo2EGW_gTGvYjn2L7Lk?rlkey=x08hqwktb6k2pab08iejls286&st=hrtfi4gl&dl=0).
+One example displacement data file in each of the [five compatible formats](https://github.com/MatthewRiding/Chorus/wiki/Data-format-requirements:-Displacement-data-file-formats) is available in [this dedicated Dropbox folder](https://www.dropbox.com/scl/fo/bqf9bvajrskhc1wjylktu/AGfuBo2EGW_gTGvYjn2L7Lk?rlkey=x08hqwktb6k2pab08iejls286&st=hrtfi4gl&dl=0).
 
 Inside, the dropbox folder should look like this:
 
@@ -6,7 +6,7 @@ Inside, the dropbox folder should look like this:
 <img src="https://github.com/user-attachments/assets/c6de249e-baa2-4923-9617-e7dcee0d6a3f" width="505" height="422" />
 </p>
 
-Each of the example files contains the same dataset, just in different formats.
+Each of the example files contains the same dataset, simply in different formats.
 
 ## About the example dataset
 
