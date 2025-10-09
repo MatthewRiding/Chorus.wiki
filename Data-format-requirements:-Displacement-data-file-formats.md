@@ -10,7 +10,7 @@ Chorus can import a full matrix of displacement data from five different displac
 
 3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, a 2D [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format is returned.
 
-4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+t, d+1) format.
+4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+1, d+1) format.
 
 5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t+1, dn+g+1) format.
 
@@ -47,7 +47,7 @@ Full matrices of displacement measurements may be imported into Chorus from file
 
 3. **.txt 2D:** `.txt` file containing rows of whitespace-separated values, where A-scans form rows.  When loaded with [`numpy.loadtxt`](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html) using default parameters, a 2D [`ndarray`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) in NumPy[dn+g, t] format is returned.
 
-4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+t, d+1) format.
+4. **.mat 3D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 3D MATLAB array in MATLAB(t+1, g+1, d+1) format.
 
 5. **.mat 2D:** Version 7.2 or lower [`.mat`](https://uk.mathworks.com/help/matlab/import_export/mat-file-versions.html) file containing a single 2D MATLAB array in MATLAB(t+1, dn+g+1) format.
 
