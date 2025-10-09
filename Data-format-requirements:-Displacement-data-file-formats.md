@@ -83,6 +83,8 @@ Chorus can import a full matrix of displacement data from `.npy` files containin
 
 2. **2D:** The `ndarray` is 2-dimensional, and indexable by numpy[dn+g,t].  With A-scans stored as rows in the 2D array, rows $0$ to $n-1$ contain the set of A-scans with detection index $d=0$, and increasing generation index $g$.  The detection index $d$ increments to $d=1$ at row $n$, which contains A-scan $d=1$, $g=0$.
 
+Chorus automatically detects if the `ndarray` is 3D or 2D.  If 2D, Chorus automatically re-shapes the array to obtain its internal 3D numpy[d,g,t] format.
+
 Internally, Chorus uses the [`numpy.load`](https://numpy.org/doc/stable/reference/generated/numpy.load.html) function to import data from `.npy` files.  See the function [`load_full_matrix_from_npy_file`](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfromnpyfile.py) in the Chorus codebase.
 
 ## .txt format
@@ -116,6 +118,8 @@ Chorus further requries that the MATLAB array stored within the `.mat` file obey
 
 * **3D:** The MATLAB array is 3-dimensional, and indexable in MATLAB via MATALB(t, g+1, d+1).
 * **2D:** The MATLAB array is 2-dimensional, and indexable in MATLAB via MATLAB(t, dn+g+1).
+
+Chorus automatically detects if the `ndarray` returned by `scipy.io.loadmat` is 3D or 2D, and applies appropriate transpositions and/or reshaping to convert to the internal numpy[d,g,t] format.
 
 See the function [load_full_matrix_from_mat_file](https://github.com/MatthewRiding/Chorus/blob/master/functions/modloadfullmatrixfrommatfile.py) in the Chorus codebase.
 
