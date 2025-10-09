@@ -21,10 +21,19 @@ The array was formed on the surface of the following sample:
 <img width="497" height="429" src="https://github.com/user-attachments/assets/cbfd7f96-42a3-43be-8bbd-71e2e7b993e9" />
 </p>
 
-To create TFM images using this dataset, the elastic wave speeds for tungsten may be used: $c_\mathrm{L}=5182\mathrm{ms^{-1}}$, $c_\mathrm{T}=2870\mathrm{ms^{-1}}$, $c_\mathrm{LSAW}=5182\mathrm{ms^{-1}}$.
+The sample was made of tungsten, for which the following elastic wave speeds may be taken:
+* $c_\mathrm{L}=5182\mathrm{ms^{-1}}$
+* $c_\mathrm{T}=2870\mathrm{ms^{-1}}$
+* $c_\mathrm{LSAW}=5182\mathrm{ms^{-1}}$
+
+## Creating TFM images from the example dataset
+
+To create TFM images using this dataset, the elastic wave speeds for tungsten given above may be used.
 
 An imaging grid with a width of 30mm in the $x$-axis and a height of 12mm in the $z$-axis captures most of the features of the sample.
 
 Example images produced using Chorus:
+
+
 
 
